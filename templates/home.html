@@ -1,0 +1,540 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}VehicleRent | Luxury Beyond Limits{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="luxury-hero">
+
+    <div class="hero-glow hero-glow-one"></div>
+    <div class="hero-glow hero-glow-two"></div>
+
+    <div class="container">
+        <div class="row align-items-center">
+
+            <div class="col-lg-7 hero-main-content">
+
+                <span class="luxury-tag">
+                    <i class="bi bi-stars"></i>
+                    PREMIUM VEHICLE RENTAL EXPERIENCE
+                </span>
+
+                <h1>
+                    DRIVE YOUR<br>
+                    <span>DREAM.</span><br>
+                    OWN THE ROAD.
+                </h1>
+
+                <p class="hero-description">
+                    Discover extraordinary cars, powerful bikes and
+                    premium SUVs. Your next unforgettable journey
+                    starts with the perfect ride.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="#vehicles" class="luxury-btn">
+                        Explore Collection
+                        <i class="bi bi-arrow-up-right"></i>
+                    </a>
+
+                    <a href="#why-us" class="hero-secondary-btn">
+                        Discover More
+                        <i class="bi bi-play-circle"></i>
+                    </a>
+
+                </div>
+
+                <div class="hero-stats">
+
+                    <div>
+                        <h3>PREMIUM</h3>
+                        <p>Vehicle Collection</p>
+                    </div>
+
+                    <div>
+                        <h3>24/7</h3>
+                        <p>Booking Access</p>
+                    </div>
+
+                    <div>
+                        <h3>100%</h3>
+                        <p>Easy Experience</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-5 hero-visual">
+
+                <div class="hero-circle"></div>
+
+                <div class="hero-visual-content">
+
+                    <span class="visual-top-text">
+                        THE ART OF DRIVING
+                    </span>
+
+                    <i class="bi bi-car-front-fill hero-car-icon"></i>
+
+                    <div class="visual-bottom-text">
+                        <span>BEYOND ORDINARY</span>
+                        <span>01 / EXPERIENCE</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <div class="hero-bottom-label">
+        SCROLL TO EXPLORE <i class="bi bi-arrow-down"></i>
+    </div>
+
+</section>
+
+
+<!-- SEARCH SECTION -->
+<section class="container luxury-search-section">
+
+    <div class="luxury-search-box">
+
+        <div class="row align-items-center g-3">
+
+            <div class="col-lg-9">
+
+                <label class="luxury-label">
+                    <i class="bi bi-search"></i>
+                    FIND YOUR PERFECT RIDE
+                </label>
+
+                <input
+                    type="text"
+                    id="vehicleSearch"
+                    class="form-control luxury-search-input"
+                    placeholder="Search cars, bikes, brands or SUVs..."
+                >
+
+            </div>
+
+            <div class="col-lg-3">
+
+                <label class="luxury-label d-block">
+                    &nbsp;
+                </label>
+
+                <a href="#vehicles" class="luxury-search-btn">
+                    Search Vehicles
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- VEHICLES SECTION -->
+<section class="container luxury-vehicles-section" id="vehicles">
+
+    <div class="luxury-section-heading">
+
+        <div>
+            <span class="luxury-section-tag">
+                THE COLLECTION
+            </span>
+
+            <h2>
+                FIND YOUR <span>PERFECT RIDE.</span>
+            </h2>
+
+            <p>
+                Choose your style. Choose your power. Choose your journey.
+            </p>
+        </div>
+
+        <div class="collection-number">
+            COLLECTION <span>01</span>
+        </div>
+
+    </div>
+
+
+    <!-- CATEGORY FILTERS -->
+    <div class="luxury-category-buttons">
+
+        <button class="category-btn active" data-category="all">
+            All Vehicles
+        </button>
+
+        <button class="category-btn" data-category="Car">
+            <i class="bi bi-car-front"></i> Cars
+        </button>
+
+        <button class="category-btn" data-category="Bike">
+            <i class="bi bi-bicycle"></i> Bikes
+        </button>
+
+        <button class="category-btn" data-category="SUV">
+            <i class="bi bi-car-front-fill"></i> SUVs
+        </button>
+
+        <button class="category-btn" data-category="Scooter">
+            <i class="bi bi-scooter"></i> Scooters
+        </button>
+
+    </div>
+
+
+    <!-- VEHICLE CARDS -->
+    <div class="row" id="vehicleList">
+
+        {% for vehicle in vehicles %}
+
+        <div class="col-lg-4 col-md-6 mb-4 vehicle-item"
+             data-category="{{ vehicle.category }}"
+             data-search="{{ vehicle.name|lower }} {{ vehicle.brand|lower }} {{ vehicle.category|lower }}">
+
+            <div class="card vehicle-card luxury-vehicle-card h-100">
+
+                <div class="luxury-image-wrapper">
+
+                    {% if vehicle.image_url %}
+
+                    <img
+                        src="{{ vehicle.image_url }}"
+                        class="card-img-top vehicle-image"
+                        alt="{{ vehicle.name }}"
+                    >
+
+                    {% else %}
+
+                    <div class="vehicle-image-placeholder">
+                        <i class="bi bi-car-front"></i>
+                    </div>
+
+                    {% endif %}
+
+                    <span class="luxury-image-label">
+                        {{ vehicle.category }}
+                    </span>
+
+                    <div class="image-hover-icon">
+                        <i class="bi bi-arrow-up-right"></i>
+                    </div>
+
+                </div>
+
+
+                <div class="card-body luxury-card-body">
+
+                    <span class="luxury-brand">
+                        {{ vehicle.brand }}
+                    </span>
+
+                    <h4 class="card-title">
+                        {{ vehicle.name }}
+                    </h4>
+
+                    <div class="luxury-car-info">
+
+                        <span>
+                            <i class="bi bi-calendar3"></i>
+                            {{ vehicle.model_year }}
+                        </span>
+
+                        <span>
+                            <i class="bi bi-lightning-charge"></i>
+                            {{ vehicle.category }}
+                        </span>
+
+                    </div>
+
+                    <div class="luxury-card-footer">
+
+                        <div class="luxury-price">
+
+                            <h4>
+                                ₹{{ vehicle.price_per_day }}
+                            </h4>
+
+                            <small>PER DAY</small>
+
+                        </div>
+
+                        <a
+                            href="{% url 'vehicle_detail' vehicle.id %}"
+                            class="luxury-view-btn"
+                        >
+                            View Details
+                            <i class="bi bi-arrow-up-right"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="col-12">
+
+            <div class="luxury-empty-state">
+
+                <i class="bi bi-car-front"></i>
+
+                <h3>THE COLLECTION IS WAITING</h3>
+
+                <p>
+                    Our vehicles will appear here once they are added.
+                    Stay tuned for an extraordinary experience.
+                </p>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <div id="noSearchResults" class="luxury-empty-search" style="display:none;">
+
+        <i class="bi bi-search"></i>
+
+        <h4>No Matching Vehicles Found</h4>
+
+        <p>Try searching with another vehicle name or category.</p>
+
+    </div>
+
+</section>
+
+
+<!-- WHY CHOOSE US -->
+<section class="luxury-why-section" id="why-us">
+
+    <div class="container">
+
+        <div class="text-center luxury-why-heading">
+
+            <span class="luxury-section-tag">
+                THE VEHICLERENT ADVANTAGE
+            </span>
+
+            <h2>
+                MORE THAN A RIDE.<br>
+                <span>IT'S AN EXPERIENCE.</span>
+            </h2>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <div class="luxury-feature-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-wallet2"></i>
+                    </div>
+
+                    <span class="feature-number">01</span>
+
+                    <h4>Smart Pricing</h4>
+
+                    <p>
+                        Enjoy premium vehicles at affordable rental prices
+                        without compromising on your experience.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="luxury-feature-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+
+                    <span class="feature-number">02</span>
+
+                    <h4>Trusted Experience</h4>
+
+                    <p>
+                        Find reliable vehicles and enjoy a smooth
+                        rental experience from start to finish.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="luxury-feature-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-lightning-charge"></i>
+                    </div>
+
+                    <span class="feature-number">03</span>
+
+                    <h4>Easy Booking</h4>
+
+                    <p>
+                        Discover your favourite vehicle and submit
+                        your booking request with ease.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SEARCH AND CATEGORY JAVASCRIPT -->
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchInput = document.getElementById("vehicleSearch");
+
+    const categoryButtons =
+        document.querySelectorAll(".category-btn");
+
+    const vehicleItems =
+        document.querySelectorAll(".vehicle-item");
+
+    const noResults =
+        document.getElementById("noSearchResults");
+
+    let selectedCategory = "all";
+
+
+    function filterVehicles() {
+
+        const searchText =
+            searchInput.value.toLowerCase().trim();
+
+        let visibleCount = 0;
+
+        vehicleItems.forEach(function (item) {
+
+            const category = item.dataset.category;
+
+            const searchData = item.dataset.search;
+
+            const categoryMatch =
+                selectedCategory === "all" ||
+                category === selectedCategory;
+
+            const searchMatch =
+                searchData.includes(searchText);
+
+            if (categoryMatch && searchMatch) {
+
+                item.style.display = "";
+
+                visibleCount++;
+
+            } else {
+
+                item.style.display = "none";
+
+            }
+
+        });
+
+
+        noResults.style.display =
+            vehicleItems.length > 0 && visibleCount === 0
+            ? "block"
+            : "none";
+
+    }
+
+
+    searchInput.addEventListener("input", filterVehicles);
+
+
+    categoryButtons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            categoryButtons.forEach(function (btn) {
+
+                btn.classList.remove("active");
+
+            });
+
+            this.classList.add("active");
+
+            selectedCategory = this.dataset.category;
+
+            filterVehicles();
+
+        });
+
+    });
+
+
+    // Smooth reveal animation
+    const cards = document.querySelectorAll(".luxury-vehicle-card");
+
+    const observer = new IntersectionObserver(function (entries) {
+
+        entries.forEach(function (entry) {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("card-visible");
+
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    }, { threshold: 0.1 });
+
+
+    cards.forEach(function (card) {
+
+        observer.observe(card);
+
+    });
+
+});
+
+</script>
+
+{% endblock %}
+
+{% block page_scripts %}
+<!-- HOMEPAGE 3D CAR ANIMATION -->
+<script type="module" src="{% static 'js/homepage-car.js' %}"></script>
+{% endblock %}

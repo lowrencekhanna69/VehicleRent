@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5 mb-5">
+
+    <div class="row">
+
+        <div class="col-md-6">
+
+            {% if vehicle.image_url %}
+
+            <img src="{{ vehicle.image_url }}"
+                 class="img-fluid rounded shadow"
+                 alt="{{ vehicle.name }}">
+
+            {% endif %}
+
+        </div>
+
+
+        <div class="col-md-6">
+
+            <h1>{{ vehicle.name }}</h1>
+
+            <p>
+                Brand: {{ vehicle.brand }}
+            </p>
+
+            <p>
+                Category: {{ vehicle.category }}
+            </p>
+
+            <p>
+                Model Year: {{ vehicle.model_year }}
+            </p>
+
+            <p>
+                {{ vehicle.description }}
+            </p>
+
+            <h3 class="text-primary">
+
+                ₹{{ vehicle.price_per_day }} / Day
+
+            </h3>
+
+
+            {% if user.is_authenticated %}
+
+            <form method="POST"
+                  action="{% url 'book_vehicle' vehicle.id %}">
+
+                {% csrf_token %}
+
+                <label class="mt-3">
+                    Pickup Date
+                </label>
+
+                <input type="date"
+                       name="pickup_date"
+                       class="form-control mb-3"
+                       required>
+
+
+                <label>
+                    Return Date
+                </label>
+
+                <input type="date"
+                       name="return_date"
+                       class="form-control mb-3"
+                       required>
+
+
+                <button type="submit"
+                        class="btn btn-primary w-100">
+
+                    Book Now
+
+                </button>
+
+            </form>
+
+            {% else %}
+
+            <a href="{% url 'login' %}"
+               class="btn btn-primary">
+
+                Login to Book
+
+            </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

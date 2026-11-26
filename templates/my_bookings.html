@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5 mb-5">
+
+    <h2 class="mb-4">
+        My Bookings
+    </h2>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-striped">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>Vehicle</th>
+                    <th>Pickup</th>
+                    <th>Return</th>
+                    <th>Total Price</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for booking in bookings %}
+
+                <tr>
+
+                    <td>
+                        {{ booking.vehicle.name }}
+                    </td>
+
+                    <td>
+                        {{ booking.pickup_date }}
+                    </td>
+
+                    <td>
+                        {{ booking.return_date }}
+                    </td>
+
+                    <td>
+                        ₹{{ booking.total_price }}
+                    </td>
+
+                    <td>
+                        {{ booking.status }}
+                    </td>
+
+                    <td>
+
+                        {% if booking.status == 'Pending' %}
+
+                        <form method="POST"
+                              action="{% url 'cancel_booking' booking.id %}">
+
+                            {% csrf_token %}
+
+                            <button class="btn btn-danger btn-sm">
+                                Cancel
+                            </button>
+
+                        </form>
+
+                        {% else %}
+
+                        No Action
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="6" class="text-center">
+
+                        No bookings found.
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}
